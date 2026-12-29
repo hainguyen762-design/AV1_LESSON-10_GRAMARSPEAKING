@@ -19,7 +19,7 @@ button,.btn{font:inherit;border:2px solid var(--blue);background:var(--card);col
 nav button{flex:1;padding:8px 4px}
 section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
 label{display:block;margin:14px 0 4px;font-weight:700}
-input[type=text],input[type=file],select,audio,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+input[type=text],input[type=url],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
 .check{display:flex;gap:10px;font-weight:400;margin:10px 0}
 .check input{width:22px;height:22px;flex:none}
 mark{background:var(--mark);color:inherit;padding:0 4px}
@@ -49,6 +49,7 @@ footer button{font-size:.85rem;padding:6px 8px}
 <h2>Prepare alone</h2>
 <p>Write <mark>key words only</mark>, not full sentences. Don’t show your screen.</p>
 <div class="row"><button id="timer">Start 5-minute timer</button></div>
+<label for="cls">Your class</label><select id="cls"><option value="">Choose a class…</option><option>7263201B05-N1</option><option>7263201B06-N1</option></select>
 <label for="name">Your name</label><select id="name"><option value="">Choose a name…</option></select>
 <label for="q3">What is your favorite place to work? Why?</label>
 <div class="hint">Places: café /ˈkæf.eɪ/, library, office, bookstore<br>Adjectives: quiet, comfortable, modern<br><i>My favorite place to work is a library because it is quiet.</i></div>
@@ -81,9 +82,8 @@ footer button{font-size:.85rem;padding:6px 8px}
 <div class="row"><button class="main" id="copy">Copy my report</button><a class="btn" id="padlet" target="_blank" rel="noopener" hidden>Open Padlet</a></div>
 <p id="status" role="status"></p>
 <h2 class="sub">Submit your recording</h2>
-<p class="hint">Record your report on your phone (about 1 minute), then choose the file here. Maximum 10 MB.</p>
-<label for="audio">Audio file</label><input type="file" id="audio" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg">
-<audio id="player" controls hidden></audio>
+<p class="hint">1. Record your report (about 1 minute) on <a href="https://vocaroo.com" target="_blank" rel="noopener">vocaroo.com</a>.<br>2. Tap “Save &amp; Share”, then copy the link.<br>3. Paste the link here.</p>
+<label for="link">Vocaroo link</label><input type="url" id="link" placeholder="https://voca.ro/…">
 <h2 class="sub">Check yourself</h2>
 <label class="check"><input type="checkbox" id="c1">I answered both questions in Prepare.</label>
 <label class="check"><input type="checkbox" id="c2">I used an adverb of frequency.</label>
@@ -111,10 +111,18 @@ footer button{font-size:.85rem;padding:6px 8px}
 const PADLET_URL = "";
 // Giảng viên: dán link Web app của Google Apps Script vào đây
 const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbzF4VLkqtUe2a3sl47GC_7Kgrc3vJXs3iHUBNOdARw6qJBN2h_ZVeC7l9RSXY2fc09aDQ/exec";
-const STUDENTS = ["Nguyễn Bảo Anh", "Nguyễn Thị Hoàng Anh", "Nguyễn Việt Anh", "Trần Mỹ Anh", "Nguyễn Xuân Bách", "Trần Thị Hồng Cẩm", "Lê Thị Linh Chi", "Lê Anh Dũng", "Lê Anh Duy", "Nguyễn Thuỳ Dương", "Phí Xuân Trường Giang", "Thân Thị Hằng", "Nguyễn Thị Mỹ Hạnh", "Trần Thị Hiền", "Phạm Thị Hoa", "Hoàng Phi Hùng", "Trần Thị Hương", "Nguyễn Thị Ngọc Huyền", "Nguyễn Lê Vân Khánh", "Tống Đức Kiên", "Ngọ Thị Mai Lan", "Đinh Thị Khánh Linh", "Ngô Diệu Linh", "Phạm Mai Linh", "Vũ Hà Linh", "Ngô Trần Khánh Ly", "Trần Thị Mai", "Nguyễn Thị Trà My", "Nguyễn Phạm Bảo Nam", "Phí Thị Thu Ngân", "Nguyễn Khánh Ngọc", "Trịnh Ánh Nguyệt", "Ngô Yến Nhi", "Nguyễn Hồng Nhung", "Lý Thị Kim Oanh"];
-["name","partner"].forEach(id => STUDENTS.forEach(n => document.getElementById(id).add(new Option(n, n))));
+const CLASSES = {"7263201B05-N1": ["Nguyễn Bảo Anh", "Nguyễn Thị Hoàng Anh", "Nguyễn Việt Anh", "Trần Mỹ Anh", "Nguyễn Xuân Bách", "Trần Thị Hồng Cẩm", "Lê Thị Linh Chi", "Lê Anh Dũng", "Lê Anh Duy", "Nguyễn Thuỳ Dương", "Phí Xuân Trường Giang", "Thân Thị Hằng", "Nguyễn Thị Mỹ Hạnh", "Trần Thị Hiền", "Phạm Thị Hoa", "Hoàng Phi Hùng", "Trần Thị Hương", "Nguyễn Thị Ngọc Huyền", "Nguyễn Lê Vân Khánh", "Tống Đức Kiên", "Ngọ Thị Mai Lan", "Đinh Thị Khánh Linh", "Ngô Diệu Linh", "Phạm Mai Linh", "Vũ Hà Linh", "Ngô Trần Khánh Ly", "Trần Thị Mai", "Nguyễn Thị Trà My", "Nguyễn Phạm Bảo Nam", "Phí Thị Thu Ngân", "Nguyễn Khánh Ngọc", "Trịnh Ánh Nguyệt", "Ngô Yến Nhi", "Nguyễn Hồng Nhung", "Lý Thị Kim Oanh"], "7263201B06-N1": ["Đỗ Đức Anh", "Nguyễn Ngọc Anh", "Nguyễn Thị Kim Anh", "Phạm Lê Vân Anh", "Trần Phương Anh", "Bùi Lê Ngọc Ánh", "Dương Ngọc Bảo", "Nguyễn Linh Chi", "Vũ Hồng Cúc", "Lê Minh Dũng", "Trần Hữu Đức", "Nguyễn Văn Giáp", "Phạm Ngọc Hạnh", "Lê Thành Hiếu", "Bùi Thị Hoài", "Trần Thị Thu Hương", "Liểu Khang Huy", "Tạ Minh Huyền", "Ngô Thị Mai Lan", "Đỗ Hà Linh", "Phạm Phương Linh", "Nguyễn Hoàng Long", "Nguyễn Khánh Ly", "Lê Phương Mai", "Đỗ Xuân Minh", "Nguyễn Thị Trà My", "Phùng Thu Ngân", "Nguyễn Thị Bảo Ngọc", "Mai Văn Nhân", "Nguyễn Đoàn Yến Nhi", "Nguyễn Thị Oanh", "Nguyễn Mai Phương", "Phạm Ngọc Quảng", "Trần Thị Thanh Thanh", "Nguyễn Thanh Thảo", "Phạm Anh Thư", "Đỗ Đức Toàn", "Lương Mai Trang", "Trần Thị Thùy Trang"]};
+function fill(){
+  const list = CLASSES[document.getElementById("cls").value] || [];
+  ["name","partner"].forEach(id => {
+    const el = document.getElementById(id), keep = el.value;
+    el.length = 1;
+    list.forEach(n => el.add(new Option(n, n)));
+    el.value = list.includes(keep) ? keep : "";
+  });
+}
 const KEY = "ae1-l10", $ = id => document.getElementById(id);
-const fields = [...document.querySelectorAll("input:not([type=file]),select,textarea")];
+const fields = [...document.querySelectorAll("input,select,textarea")];
 function save(){
   const d = {};
   fields.forEach(f => d[f.id] = f.type === "checkbox" ? f.checked : f.value);
@@ -122,9 +130,10 @@ function save(){
 }
 try {
   const d = JSON.parse(localStorage.getItem(KEY) || "{}");
-  fields.forEach(f => { if (f.id in d) f[f.type === "checkbox" ? "checked" : "value"] = d[f.id]; });
+  fields.forEach(f => { if (f.id in d) f[f.type === "checkbox" ? "checked" : "value"] = d[f.id]; if (f.id === "cls") fill(); });
 } catch(e) {}
 document.addEventListener("input", save);
+$("cls").onchange = () => { fill(); save(); };
 
 function go(n){
   [1,2,3].forEach(i => $("s"+i).hidden = i != n);
@@ -172,24 +181,17 @@ $("copy").onclick = async () => {
 };
 if (PADLET_URL) { $("padlet").href = PADLET_URL; $("padlet").hidden = false; }
 
-$("audio").onchange = () => {
-  const f = $("audio").files[0];
-  $("player").hidden = !f;
-  if (f) $("player").src = URL.createObjectURL(f);
-};
 $("send").onclick = async () => {
-  const f = $("audio").files[0], say = t => $("sent").textContent = t;
-  if (!$("name").value) return say("Choose your name in step 1 first.");
-  if (!f) return say("Add your audio file first.");
-  if (f.size > 10 * 1024 * 1024) return say("The file is too big. Record a shorter one.");
+  const say = t => $("sent").textContent = t;
+  let link = $("link").value.trim();
+  if (link && !link.startsWith("http")) link = "https://" + link;
+  if (!$("cls").value || !$("name").value) return say("Choose your class and name in step 1 first.");
+  if (!/^https?:\/\/(www\.)?(voca\.ro|vocaroo\.com)\/\w+/.test(link)) return say("Paste your Vocaroo link first.");
+  $("link").value = link; save();
   if (!SUBMIT_URL) return say("Submitting is not set up yet. Tell your teacher.");
   $("send").disabled = true; say("Sending… keep this page open.");
   try {
-    const audio = await new Promise((ok, no) => {
-      const r = new FileReader();
-      r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(f);
-    });
-    const data = { audio, fileName: f.name, mime: f.type };
+    const data = {};
     fields.forEach(x => data[x.id] = x.type === "checkbox" ? x.checked : x.value);
     const res = await (await fetch(SUBMIT_URL, { method: "POST", body: JSON.stringify(data) })).json();
     if (!res.ok) throw new Error();
@@ -202,8 +204,8 @@ let armed = false;
 $("reset").onclick = () => {
   if (!armed) { armed = true; $("reset").textContent = "Tap again to clear"; return; }
   fields.forEach(f => f.type === "checkbox" ? f.checked = false : f.value = "");
-  $("audio").value = ""; $("player").hidden = true; $("sent").textContent = "";
-  save(); armed = false; $("reset").textContent = "Clear all my answers"; go(1);
+  $("sent").textContent = "";
+  fill(); save(); armed = false; $("reset").textContent = "Clear all my answers"; go(1);
 };
 </script>
 </body>
