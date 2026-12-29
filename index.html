@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your favorite places to work</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3fb;--card:#fff;--ink:#14244a;--line:#b9c6e0;--blue:#2447c9;--on:#fff;--mark:#ffe566}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101a33;--card:#192646;--ink:#eef2ff;--line:#41547f;--blue:#9db2ff;--on:#101a33;--mark:#6b5a00}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;padding:16px 16px 170px}
+main{max-width:560px;margin:auto}
+h1{font-size:1.7rem;line-height:1.2;margin:8px 0 14px}
+h2{font-size:1.2rem;margin:0 0 6px}
+nav{display:flex;gap:6px;margin-bottom:14px}
+button,.btn{font:inherit;border:2px solid var(--blue);background:var(--card);color:var(--blue);border-radius:8px;padding:9px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+.main,nav button[aria-current=step]{background:var(--blue);color:var(--on)}
+nav button{flex:1;padding:8px 4px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+label{display:block;margin:14px 0 4px;font-weight:700}
+input[type=text],input[type=file],select,audio,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.check{display:flex;gap:10px;font-weight:400;margin:10px 0}
+.check input{width:22px;height:22px;flex:none}
+mark{background:var(--mark);color:inherit;padding:0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.hint{background:var(--bg);border-left:4px solid var(--blue);padding:8px 10px;margin:0 0 8px;font-size:.92rem}
+.hint ul{margin:6px 0 0;padding-left:18px}
+.sub{margin-top:22px}
+.time{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);padding:8px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+progress{width:100%;height:14px;accent-color:var(--blue)}
+footer{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--blue);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+footer div{max-width:560px;margin:auto;display:flex;flex-wrap:wrap;gap:6px}
+footer button{font-size:.85rem;padding:6px 8px}
+#say{width:100%;margin:0 0 6px;font-size:1.15rem;font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Your favorite places to work</h1>
+<nav>
+<button data-go="1">1. Prepare</button>
+<button data-go="2">2. Interview</button>
+<button data-go="3">3. Report</button>
+</nav>
+
+<section id="s1">
+<h2>Prepare alone</h2>
+<p>Write <mark>key words only</mark>, not full sentences. Don’t show your screen.</p>
+<div class="row"><button id="timer">Start 5-minute timer</button></div>
+<label for="name">Your name</label><select id="name"><option value="">Choose a name…</option></select>
+<label for="q3">What is your favorite place to work? Why?</label>
+<div class="hint">Places: café /ˈkæf.eɪ/, library, office, bookstore<br>Adjectives: quiet, comfortable, modern<br><i>My favorite place to work is a library because it is quiet.</i></div>
+<input type="text" id="q3">
+<label for="q4">How often do you work or study there?</label>
+<div class="hint">Adverbs (before the main verb): always, usually, often, sometimes, rarely, never<br>Expressions (at the end): every day, once a week, twice a week, three times a month<br><i>I usually work there twice a week.</i></div>
+<input type="text" id="q4">
+<div class="row"><button class="main" data-go="2">Go to the interview</button></div>
+</section>
+
+<section id="s2" hidden>
+<h2>Interview your partner</h2>
+<p>Ask, listen and take notes. Ask at least <mark>one checking question</mark> (buttons below).</p>
+<div class="time"><button id="timer7">Start 7-minute timer</button><span id="left" role="status">7:00</span><progress id="bar" max="420" value="420" aria-label="Interview time left"></progress></div>
+<label for="partner">Partner’s name</label><select id="partner"><option value="">Choose a name…</option></select>
+<label for="place">Favorite place</label><input type="text" id="place">
+<label for="reason">Reason</label><input type="text" id="reason">
+<label for="often">How often</label><input type="text" id="often">
+<h2 class="sub">One more thing I asked about</h2>
+<div class="hint">Choose one or write your own:<ul><li>Who do you usually go with?</li><li>What time do you usually go there?</li><li>How long do you usually stay there?</li><li>What do you usually do there?</li><li>What do you usually eat or drink there?</li><li>Is there anything you don’t like about it?</li></ul></div>
+<label for="myq">My question</label><input type="text" id="myq">
+<label for="mya">My partner’s answer</label><input type="text" id="mya">
+<div class="row"><button class="main" data-go="3">Go to the report</button></div>
+</section>
+
+<section id="s3" hidden>
+<h2>Say it first, then write it</h2>
+<p id="frame"></p>
+<label for="report">My report</label><textarea id="report" rows="4"></textarea>
+<div class="row"><button class="main" id="copy">Copy my report</button><a class="btn" id="padlet" target="_blank" rel="noopener" hidden>Open Padlet</a></div>
+<p id="status" role="status"></p>
+<h2 class="sub">Submit your recording</h2>
+<p class="hint">Record your report on your phone (about 1 minute), then choose the file here. Maximum 10 MB.</p>
+<label for="audio">Audio file</label><input type="file" id="audio" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg">
+<audio id="player" controls hidden></audio>
+<h2 class="sub">Check yourself</h2>
+<label class="check"><input type="checkbox" id="c1">I answered both questions in Prepare.</label>
+<label class="check"><input type="checkbox" id="c2">I used an adverb of frequency.</label>
+<label class="check"><input type="checkbox" id="c3">I used an expression of frequency.</label>
+<label class="check"><input type="checkbox" id="c4">I asked my partner to explain or repeat something, or checked I understood.</label>
+<div class="row"><button class="main" id="send">Submit to my teacher</button></div>
+<p id="sent" role="status"></p>
+<div class="row"><button id="reset">Clear all my answers</button></div>
+</section>
+</main>
+
+<footer>
+<div>
+<p id="say" aria-live="polite">Not sure? Tap a button, then say it.</p>
+<button data-say="Sorry, can you say that again?">Say again?</button>
+<button data-say="What do you mean by “…”?">Meaning?</button>
+<button data-say="So you mean…?">Check</button>
+<button data-say="How often exactly?">How often?</button>
+<button data-say="Why? Can you give me an example?">Why?</button>
+</div>
+</footer>
+
+<script>
+// Giảng viên: dán link Padlet của lớp vào giữa hai dấu nháy
+const PADLET_URL = "";
+// Giảng viên: dán link Web app của Google Apps Script vào đây
+const SUBMIT_URL = "https://script.google.com/macros/s/AKfycbzF4VLkqtUe2a3sl47GC_7Kgrc3vJXs3iHUBNOdARw6qJBN2h_ZVeC7l9RSXY2fc09aDQ/exec";
+const STUDENTS = ["Nguyễn Bảo Anh", "Nguyễn Thị Hoàng Anh", "Nguyễn Việt Anh", "Trần Mỹ Anh", "Nguyễn Xuân Bách", "Trần Thị Hồng Cẩm", "Lê Thị Linh Chi", "Lê Anh Dũng", "Lê Anh Duy", "Nguyễn Thuỳ Dương", "Phí Xuân Trường Giang", "Thân Thị Hằng", "Nguyễn Thị Mỹ Hạnh", "Trần Thị Hiền", "Phạm Thị Hoa", "Hoàng Phi Hùng", "Trần Thị Hương", "Nguyễn Thị Ngọc Huyền", "Nguyễn Lê Vân Khánh", "Tống Đức Kiên", "Ngọ Thị Mai Lan", "Đinh Thị Khánh Linh", "Ngô Diệu Linh", "Phạm Mai Linh", "Vũ Hà Linh", "Ngô Trần Khánh Ly", "Trần Thị Mai", "Nguyễn Thị Trà My", "Nguyễn Phạm Bảo Nam", "Phí Thị Thu Ngân", "Nguyễn Khánh Ngọc", "Trịnh Ánh Nguyệt", "Ngô Yến Nhi", "Nguyễn Hồng Nhung", "Lý Thị Kim Oanh"];
+["name","partner"].forEach(id => STUDENTS.forEach(n => document.getElementById(id).add(new Option(n, n))));
+const KEY = "ae1-l10", $ = id => document.getElementById(id);
+const fields = [...document.querySelectorAll("input:not([type=file]),select,textarea")];
+function save(){
+  const d = {};
+  fields.forEach(f => d[f.id] = f.type === "checkbox" ? f.checked : f.value);
+  try { localStorage.setItem(KEY, JSON.stringify(d)); } catch(e) {}
+}
+try {
+  const d = JSON.parse(localStorage.getItem(KEY) || "{}");
+  fields.forEach(f => { if (f.id in d) f[f.type === "checkbox" ? "checked" : "value"] = d[f.id]; });
+} catch(e) {}
+document.addEventListener("input", save);
+
+function go(n){
+  [1,2,3].forEach(i => $("s"+i).hidden = i != n);
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go == n ? "step" : "false"));
+  if (n == 3) {
+    const v = (id, blank) => $(id).value.trim() || blank;
+    $("frame").textContent = `My partner’s favorite place is ${v("place","…")} because ${v("reason","…")}. He/She … there … (your note: ${v("often","how often?")})`;
+  }
+  scrollTo(0,0);
+}
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+document.querySelectorAll("[data-say]").forEach(b => b.onclick = () => $("say").textContent = b.dataset.say);
+go(1);
+
+let tick;
+$("timer").onclick = () => {
+  clearInterval(tick);
+  const end = Date.now() + 300000;
+  const show = () => {
+    const s = Math.max(0, Math.round((end - Date.now())/1000));
+    $("timer").textContent = s ? `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")} left` : "Time’s up. Go to the interview.";
+    if (!s) clearInterval(tick);
+  };
+  show(); tick = setInterval(show, 500);
+};
+
+let tick7;
+$("timer7").onclick = () => {
+  clearInterval(tick7);
+  const end = Date.now() + 420000;
+  const show = () => {
+    const s = Math.max(0, Math.round((end - Date.now())/1000));
+    $("bar").value = s;
+    $("left").textContent = s ? `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")} left` : "Time’s up. Go to the report.";
+    $("timer7").textContent = "Restart timer";
+    if (!s) clearInterval(tick7);
+  };
+  show(); tick7 = setInterval(show, 500);
+};
+
+$("copy").onclick = async () => {
+  const text = `${$("name").value} (partner: ${$("partner").value})\n${$("report").value}`;
+  try { await navigator.clipboard.writeText(text); $("status").textContent = "Copied. Now paste it on Padlet."; }
+  catch(e) { $("report").select(); $("status").textContent = "Press and hold the selected text to copy it."; }
+};
+if (PADLET_URL) { $("padlet").href = PADLET_URL; $("padlet").hidden = false; }
+
+$("audio").onchange = () => {
+  const f = $("audio").files[0];
+  $("player").hidden = !f;
+  if (f) $("player").src = URL.createObjectURL(f);
+};
+$("send").onclick = async () => {
+  const f = $("audio").files[0], say = t => $("sent").textContent = t;
+  if (!$("name").value) return say("Choose your name in step 1 first.");
+  if (!f) return say("Add your audio file first.");
+  if (f.size > 10 * 1024 * 1024) return say("The file is too big. Record a shorter one.");
+  if (!SUBMIT_URL) return say("Submitting is not set up yet. Tell your teacher.");
+  $("send").disabled = true; say("Sending… keep this page open.");
+  try {
+    const audio = await new Promise((ok, no) => {
+      const r = new FileReader();
+      r.onload = () => ok(r.result.split(",")[1]); r.onerror = no; r.readAsDataURL(f);
+    });
+    const data = { audio, fileName: f.name, mime: f.type };
+    fields.forEach(x => data[x.id] = x.type === "checkbox" ? x.checked : x.value);
+    const res = await (await fetch(SUBMIT_URL, { method: "POST", body: JSON.stringify(data) })).json();
+    if (!res.ok) throw new Error();
+    say("Submitted. Thank you!");
+  } catch(e) { say("Not confirmed. Check your internet and try again."); }
+  $("send").disabled = false;
+};
+
+let armed = false;
+$("reset").onclick = () => {
+  if (!armed) { armed = true; $("reset").textContent = "Tap again to clear"; return; }
+  fields.forEach(f => f.type === "checkbox" ? f.checked = false : f.value = "");
+  $("audio").value = ""; $("player").hidden = true; $("sent").textContent = "";
+  save(); armed = false; $("reset").textContent = "Clear all my answers"; go(1);
+};
+</script>
+</body>
+</html>
